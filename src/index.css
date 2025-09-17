@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* GlowCart Design System - Cosmetic E-commerce Theme 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Main backgrounds */
+    --background: 25 15% 97%;
+    --foreground: 340 15% 15%;
+
+    /* Pink gradient theme */
+    --primary: 345 55% 65%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 345 45% 75%;
+    --primary-dark: 345 65% 55%;
+
+    /* Secondary colors */
+    --secondary: 25 20% 95%;
+    --secondary-foreground: 340 15% 25%;
+
+    /* Card and surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 340 15% 15%;
+    --card-pink: 345 25% 95%;
+
+    /* Interactive elements */ 
+    --accent: 345 35% 85%;
+    --accent-foreground: 340 15% 25%;
+    --muted: 25 15% 90%;
+    --muted-foreground: 340 10% 55%;
+
+    /* Borders and inputs */
+    --border: 345 15% 88%;
+    --input: 345 10% 92%;
+    --input-border: 345 20% 80%;
+    --ring: 345 55% 65%;
+
+    /* Status colors */
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 145 60% 45%;
+    --warning: 45 85% 55%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(345, 55%, 75%) 0%, hsl(345, 45%, 65%) 100%);
+    --gradient-secondary: linear-gradient(180deg, hsl(345, 25%, 95%) 0%, hsl(25, 20%, 95%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(345, 45%, 70%) 0%, hsl(340, 50%, 75%) 50%, hsl(335, 40%, 80%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 2px 8px hsl(345 20% 60% / 0.1);
+    --shadow-card: 0 4px 16px hsl(345 25% 50% / 0.08);
+    --shadow-button: 0 2px 4px hsl(345 40% 40% / 0.2);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --animation-fade-in: fadeIn 0.5s ease-out;
+    --animation-slide-up: slideUp 0.4s ease-out;
+
+    --radius: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-sm: 0.5rem;
+
+    /* Mobile-first spacing */
+    --mobile-padding: 1rem;
+    --desktop-padding: 2rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-medium;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom component styles */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold shadow-[var(--shadow-button)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200;
+    background: var(--gradient-primary);
+  }
+
+  .btn-secondary {
+    @apply bg-card text-foreground border-2 border-input-border px-6 py-3 rounded-xl font-semibold hover:bg-accent transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-4 bg-card border-2 border-input-border rounded-xl text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200;
+  }
+
+  .gradient-background {
+    background: var(--gradient-hero);
+  }
+
+  .card-soft {
+    @apply bg-card rounded-xl shadow-[var(--shadow-card)] border border-border;
+  }
+
+  .product-card {
+    @apply bg-card rounded-2xl shadow-[var(--shadow-soft)] border border-border hover:shadow-[var(--shadow-card)] transition-all duration-300 hover:scale-[1.02];
+  }
+}
+
+@layer components {
+  /* Mobile Navigation */
+  .mobile-nav {
+    @apply fixed bottom-0 left-0 right-0 bg-card border-t border-border p-4;
+    box-shadow: 0 -2px 8px hsl(345 20% 60% / 0.1);
+  }
+
+  /* Hero sections */
+  .hero-section {
+    @apply min-h-screen flex flex-col items-center justify-center p-8 text-center;
+    background: var(--gradient-hero);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
